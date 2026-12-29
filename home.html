@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="2248 puzzle game - merge tiles, use undo, and beat your best score.">
+    <title>2248 Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="game-page light-theme">
+    <div class="app">
+        <header class="topbar">
+            <div class="brand">
+                <a class="brand-link" href="index.html" aria-label="Back to start screen">
+                    <span class="brand-mark">2248</span>
+                </a>
+                <p class="brand-tag">merge. think. win.</p>
+            </div>
+            <div class="topbar-actions">
+                <button class="icon-btn" id="theme-button" aria-label="Switch to dark mode" title="Toggle theme">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </button>
+                <button class="icon-btn" id="sound-button" aria-label="Mute sound" title="Toggle sound">
+                    <i class="fas fa-volume-up" aria-hidden="true"></i>
+                </button>
+            </div>
+        </header>
+
+        <section class="game-header">
+            <div class="game-intro">
+                <p class="eyebrow">Number puzzle</p>
+                <h1 class="game-title">Make the <span class="accent">2248</span> tile</h1>
+                <p class="game-subtitle">Join matching numbers to score higher. Plan ahead &mdash; every move counts.</p>
+            </div>
+            <div class="scoreboard">
+                <div class="score-card">
+                    <span class="score-label">Score</span>
+                    <span class="score-value" id="score">0</span>
+                </div>
+                <div class="score-card">
+                    <span class="score-label">Best</span>
+                    <span class="score-value" id="best-score">0</span>
+                </div>
+                <div class="score-card score-card--small">
+                    <span class="score-label">Moves</span>
+                    <span class="score-value" id="moves">0</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="toolbar">
+            <button class="btn-secondary" id="new-game-button">
+                <i class="fas fa-plus" aria-hidden="true"></i>
+                <span>New game</span>
+            </button>
+            <button class="btn-secondary" id="undo-button" disabled>
+                <i class="fas fa-rotate-left" aria-hidden="true"></i>
+                <span>Undo</span>
+            </button>
+            <button class="btn-secondary btn-secondary--ghost" id="howto-button" aria-expanded="false" aria-controls="howto-panel">
+                <i class="fas fa-circle-question" aria-hidden="true"></i>
+                <span>How to play</span>
+            </button>
+        </div>
+
+        <div class="howto-panel hidden" id="howto-panel">
+            <p><strong>How to play:</strong> Use <kbd>Arrow keys</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to slide tiles. On mobile, swipe. When two tiles with the same number touch, they merge into one. Reach <strong>2248</strong> to win &mdash; then keep going if you want!</p>
+        </div>
+
+        <main class="board-area">
+            <div id="board" class="board" aria-label="2248 game board" role="grid">
+                <!-- Tiles rendered by script.js -->
+            </div>
+            <p class="mobile-hint"><i class="fas fa-hand-pointer" aria-hidden="true"></i> Swipe to move tiles</p>
+        </main>
+
+        <footer class="game-footer">
+            <p>Tip: keep your highest tile in a corner.</p>
+        </footer>
+    </div>
+
+    <div id="game-over-screen" class="overlay hidden" aria-hidden="true">
+        <div class="overlay-card">
+            <p class="overlay-eyebrow">Game over</p>
+            <h2 class="overlay-title">No more moves</h2>
+            <p class="overlay-score">Score: <span id="final-score">0</span></p>
+            <p class="overlay-best">Best: <span id="final-best">0</span></p>
+            <div class="overlay-actions">
+                <button id="try-again-button" class="btn-primary">
+                    <i class="fas fa-rotate-right" aria-hidden="true"></i>
+                    <span>Try again</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="win-screen" class="overlay hidden" aria-hidden="true">
+        <div class="overlay-card overlay-card--win">
+            <p class="overlay-eyebrow">You did it!</p>
+            <h2 class="overlay-title">2248 reached</h2>
+            <p class="overlay-score">Score: <span id="win-score">0</span></p>
+            <p class="overlay-best">Best: <span id="win-best">0</span></p>
+            <div class="overlay-actions">
+                <button id="keep-playing-button" class="btn-primary">
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    <span>Keep playing</span>
+                </button>
+                <button id="win-new-game-button" class="btn-secondary">
+                    <i class="fas fa-plus" aria-hidden="true"></i>
+                    <span>New game</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

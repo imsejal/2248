@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="2248 - A sleek number puzzle game. Slide, merge, and chase the 2248 tile.">
+    <title>2248 - Play</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="start-page">
+    <div class="start-shell">
+        <div class="start-card">
+            <p class="start-eyebrow">Number Puzzle Game</p>
+            <div class="start-badge">2 · 2 · 4 · 8</div>
+            <h1 class="start-title">2248</h1>
+            <p class="start-subtitle">Slide the tiles. Merge matching numbers. Build your way to the <strong>2248</strong> tile.</p>
+            <div class="start-actions">
+                <button id="play-button" class="btn-primary">
+                    <i class="fas fa-play" aria-hidden="true"></i>
+                    <span>Play Game</span>
+                </button>
+            </div>
+            <div class="start-tips">
+                <div class="tip">
+                    <span class="tip-icon"><i class="fas fa-keyboard" aria-hidden="true"></i></span>
+                    <span>Use arrow keys or WASD</span>
+                </div>
+                <div class="tip">
+                    <span class="tip-icon"><i class="fas fa-hand-pointer" aria-hidden="true"></i></span>
+                    <span>Swipe on mobile</span>
+                </div>
+                <div class="tip">
+                    <span class="tip-icon"><i class="fas fa-rotate-left" aria-hidden="true"></i></span>
+                    <span>Undo &amp; chase your best score</span>
+                </div>
+            </div>
+        </div>
+        <p class="start-footer">Built by Sejal Gupta</p>
+    </div>
+    <script>
+        document.getElementById("play-button").addEventListener("click", function () {
+            window.location.href = "home.html";
+        });
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") window.location.href = "home.html";
+        });
+    </script>
+</body>
+</html>
